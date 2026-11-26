@@ -38,6 +38,24 @@ var resolution_scale: float = 1.0:
 
 func _ready() -> void:
 	load_settings()
+	_apply_volume()
+	_apply_resolution_scale()
+	master_volume_changed.connect(func(_v: float) -> void: _apply_volume())
+	resolution_scale_changed.connect(func(_v: float) -> void: _apply_resolution_scale())
+
+
+## 音量：作用于主总线（dB 换算）
+func _apply_volume() -> void:
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(0.0001, master_volume)))
+
+
+## 3D 渲染分辨率缩放（低配机器保帧率）
+func _apply_resolution_scale() -> void:
+	var vp := get_viewport()
+	if vp == null:
+		return
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	vp.scaling_3d_scale = resolution_scale
 
 
 func load_settings() -> void:

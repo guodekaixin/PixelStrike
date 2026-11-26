@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+weapon_name = "霰弹枪"
+damage = 12.0
+fire_rate = 1.1
+mag_size = 6
+reserve_start = 24
+reserve_max = 48
+spread_deg = 5.5
+reload_time = 2.2
+pellets = 8
+bullet_range = 30.0
+falloff_start = 6.0
+recoil_kick = 2.6
+auto_fire = false
